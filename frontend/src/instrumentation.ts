@@ -20,7 +20,7 @@ export async function register() {
 
     const endpoint =
       process.env.OTEL_EXPORTER_OTLP_ENDPOINT ?? "http://localhost:4318";
-    const serviceName = process.env.OTEL_SERVICE_NAME ?? "nextjs-frontend";
+    const serviceName = process.env.OTEL_SERVICE_NAME ?? "todo-frontend";
 
     const sdk = new NodeSDK({
       resource: new Resource({
