@@ -1,12 +1,12 @@
 import { NodeSDK } from "@opentelemetry/sdk-node";
-import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
-import { OTLPMetricExporter } from "@opentelemetry/exporter-metrics-otlp-http";
+import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-grpc";
+import { OTLPMetricExporter } from "@opentelemetry/exporter-metrics-otlp-grpc";
 import { PeriodicExportingMetricReader } from "@opentelemetry/sdk-metrics";
 import { Resource } from "@opentelemetry/resources";
 import { ATTR_SERVICE_NAME } from "@opentelemetry/semantic-conventions";
 import { getNodeAutoInstrumentations } from "@opentelemetry/auto-instrumentations-node";
 
-const endpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT ?? "http://localhost:4318";
+const endpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT ?? "http://localhost:4317";
 const serviceName = process.env.OTEL_SERVICE_NAME ?? "todo-backend";
 
 const sdk = new NodeSDK({
@@ -15,11 +15,11 @@ const sdk = new NodeSDK({
     "service.version": "1.0.0",
   }),
   traceExporter: new OTLPTraceExporter({
-    url: `${endpoint}/v1/traces`,
+    url: endpoint,
   }),
   metricReader: new PeriodicExportingMetricReader({
     exporter: new OTLPMetricExporter({
-      url: `${endpoint}/v1/metrics`,
+      url: endpoint,
     }),
     exportIntervalMillis: 10000,
   }),

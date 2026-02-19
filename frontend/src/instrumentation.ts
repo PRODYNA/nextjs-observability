@@ -2,10 +2,10 @@ export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs") {
     const { NodeSDK } = await import("@opentelemetry/sdk-node");
     const { OTLPTraceExporter } = await import(
-      "@opentelemetry/exporter-trace-otlp-http"
+      "@opentelemetry/exporter-trace-otlp-grpc"
     );
     const { OTLPMetricExporter } = await import(
-      "@opentelemetry/exporter-metrics-otlp-http"
+      "@opentelemetry/exporter-metrics-otlp-grpc"
     );
     const { PeriodicExportingMetricReader } = await import(
       "@opentelemetry/sdk-metrics"
@@ -19,7 +19,7 @@ export async function register() {
     );
 
     const endpoint =
-      process.env.OTEL_EXPORTER_OTLP_ENDPOINT ?? "http://localhost:4318";
+      process.env.OTEL_EXPORTER_OTLP_ENDPOINT ?? "http://localhost:4317";
     const serviceName = process.env.OTEL_SERVICE_NAME ?? "nextjs-frontend";
 
     const sdk = new NodeSDK({
@@ -27,11 +27,11 @@ export async function register() {
         [ATTR_SERVICE_NAME]: serviceName,
       }),
       traceExporter: new OTLPTraceExporter({
-        url: `${endpoint}/v1/traces`,
+        url: endpoint,
       }),
       metricReader: new PeriodicExportingMetricReader({
         exporter: new OTLPMetricExporter({
-          url: `${endpoint}/v1/metrics`,
+          url: endpoint,
         }),
         exportIntervalMillis: 10000,
       }),
