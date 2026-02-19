@@ -1,6 +1,7 @@
 import { Router, Request, Response } from "express";
 import { randomUUID } from "crypto";
 import { trace } from "@opentelemetry/api";
+import rateLimit from "express-rate-limit";
 import { getRedisClient } from "../services/redis";
 import logger from "../logger";
 import {
@@ -11,6 +12,15 @@ import {
 } from "../metrics";
 
 const router = Router();
+
+const limiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+router.use(limiter);
 
 router.get("/", async (_req: Request, res: Response) => {
   const span = trace.getActiveSpan();

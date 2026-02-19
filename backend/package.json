@@ -17,6 +17,7 @@
     "@opentelemetry/semantic-conventions": "^1.28.0",
     "cors": "^2.8.5",
     "express": "^4.21.2",
+    "express-rate-limit": "^8.2.1",
     "ioredis": "^5.4.2",
     "pino": "^9.6.0"
   },
