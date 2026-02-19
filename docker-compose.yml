@@ -6,7 +6,7 @@ services:
     environment:
       BACKEND_URL: http://backend:4000
       OTEL_EXPORTER_OTLP_ENDPOINT: https://dev-yasm.prodyna.com
-      OTEL_SERVICE_NAME: nextjs-frontend
+      OTEL_SERVICE_NAME: todo-frontend
       NEXT_RUNTIME: nodejs
     depends_on:
       - backend
