@@ -2,3 +2,5 @@ node_modules/
 dist/
 .next/
 *.log
+frontend/next-env.d.ts
+frontend/tsconfig.tsbuildinfo
