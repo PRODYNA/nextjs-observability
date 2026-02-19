@@ -38,7 +38,6 @@ export async function register() {
       instrumentations: [
         getNodeAutoInstrumentations({
           "@opentelemetry/instrumentation-http": { enabled: true },
-          "@opentelemetry/instrumentation-fetch": { enabled: true },
         }),
       ],
     });
