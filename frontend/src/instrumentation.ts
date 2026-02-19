@@ -7,8 +7,14 @@ export async function register() {
     const { OTLPMetricExporter } = await import(
       "@opentelemetry/exporter-metrics-otlp-http"
     );
+    const { OTLPLogExporter } = await import(
+      "@opentelemetry/exporter-logs-otlp-http"
+    );
     const { PeriodicExportingMetricReader } = await import(
       "@opentelemetry/sdk-metrics"
+    );
+    const { BatchLogRecordProcessor } = await import(
+      "@opentelemetry/sdk-logs"
     );
     const { Resource } = await import("@opentelemetry/resources");
     const { ATTR_SERVICE_NAME } = await import(
@@ -35,6 +41,11 @@ export async function register() {
         }),
         exportIntervalMillis: 10000,
       }),
+      logRecordProcessor: new BatchLogRecordProcessor(
+        new OTLPLogExporter({
+          url: `${endpoint}/v1/logs`,
+        })
+      ),
       instrumentations: [
         getNodeAutoInstrumentations({
           "@opentelemetry/instrumentation-http": { enabled: true },
