@@ -1,4 +1,4 @@
-inode_modules/
+node_modules/
 dist/
 .next/
 *.log
