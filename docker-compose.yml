@@ -39,7 +39,7 @@ services:
       - "6379:6379"
 
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.103.0
+    image: otel/opentelemetry-collector-contrib:0.143.0
     ports:
       - "4317:4317"
       - "4318:4318"
