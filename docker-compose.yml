@@ -5,11 +5,16 @@ services:
       - "3000:3000"
     environment:
       BACKEND_URL: http://backend:4000
-      OTEL_EXPORTER_OTLP_ENDPOINT: https://dev-yasm.prodyna.com
       OTEL_SERVICE_NAME: todo-frontend
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp
       NEXT_RUNTIME: nodejs
     depends_on:
       - backend
+      - otel-collector
 
   backend:
     build: ./backend
@@ -17,13 +22,26 @@ services:
       - "4000:4000"
     environment:
       REDIS_URL: redis://redis:6379
-      OTEL_EXPORTER_OTLP_ENDPOINT: https://dev-yasm.prodyna.com
       OTEL_SERVICE_NAME: todo-backend
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp
       LOG_LEVEL: info
     depends_on:
       - redis
+      - otel-collector
 
   redis:
     image: redis:7-alpine
     ports:
       - "6379:6379"
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.103.0
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
