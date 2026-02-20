@@ -5,9 +5,11 @@ import rateLimit from "express-rate-limit";
 import { getRedisClient } from "../services/redis";
 import logger from "../logger";
 import {
-  todoCreatedCounter,
-  todoDeletedCounter,
-  todoToggledCounter,
+  todoCreateCounter,
+  todoDeleteCounter,
+  todoCheckCounter,
+  todoUncheckCounter,
+  todoViewCounter,
   redisOperationDuration,
 } from "../metrics";
 
@@ -40,6 +42,7 @@ router.get("/", async (_req: Request, res: Response) => {
     );
 
     span?.setAttribute("todo.count", todos.length);
+    todoViewCounter.add(1);
     logger.info({ count: todos.length }, "Listed todos");
     res.json(todos);
   } catch (err) {
@@ -66,7 +69,7 @@ router.post("/", async (req: Request, res: Response) => {
     redisOperationDuration.record(Date.now() - start);
 
     span?.setAttribute("todo.id", id);
-    todoCreatedCounter.add(1);
+    todoCreateCounter.add(1);
     logger.info({ id, title }, "Created todo");
     res.status(201).json({ id, title, checked: "false", createdAt });
   } catch (err) {
@@ -98,7 +101,11 @@ router.patch("/:id", async (req: Request, res: Response) => {
 
     span?.setAttribute("todo.id", id);
     span?.setAttribute("todo.checked", newChecked === "true");
-    todoToggledCounter.add(1);
+    if (newChecked === "true") {
+      todoCheckCounter.add(1);
+    } else {
+      todoUncheckCounter.add(1);
+    }
     logger.info({ id, checked: newChecked }, "Toggled todo");
     res.json({ id, ...hash, checked: newChecked });
   } catch (err) {
@@ -124,7 +131,7 @@ router.delete("/:id", async (req: Request, res: Response) => {
     }
 
     span?.setAttribute("todo.id", id);
-    todoDeletedCounter.add(1);
+    todoDeleteCounter.add(1);
     logger.info({ id }, "Deleted todo");
     res.status(204).send();
   } catch (err) {
