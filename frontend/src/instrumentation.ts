@@ -16,7 +16,7 @@ export async function register() {
     const { BatchLogRecordProcessor } = await import(
       "@opentelemetry/sdk-logs"
     );
-    const { Resource } = await import("@opentelemetry/resources");
+    const { resourceFromAttributes } = await import("@opentelemetry/resources");
     const { ATTR_SERVICE_NAME } = await import(
       "@opentelemetry/semantic-conventions"
     );
@@ -29,7 +29,7 @@ export async function register() {
     const serviceName = process.env.OTEL_SERVICE_NAME ?? "todo-frontend";
 
     const sdk = new NodeSDK({
-      resource: new Resource({
+      resource: resourceFromAttributes({
         [ATTR_SERVICE_NAME]: serviceName,
       }),
       traceExporter: new OTLPTraceExporter({
