@@ -26,15 +26,18 @@ router.use(limiter);
 
 router.get("/", async (_req: Request, res: Response) => {
   const span = trace.getActiveSpan();
+  logger.info("GET /todos handler start");
   try {
     const redis = getRedisClient();
     const start = Date.now();
+    logger.debug({ operation: "keys", pattern: "todo:*" }, "Redis call");
     const keys = await redis.keys("todo:*");
     redisOperationDuration.record(Date.now() - start);
 
     const todos = await Promise.all(
       keys.map(async (key) => {
         const s = Date.now();
+        logger.debug({ operation: "hgetall", key }, "Redis call");
         const hash = await redis.hgetall(key);
         redisOperationDuration.record(Date.now() - s);
         return { id: key.replace("todo:", ""), ...hash };
@@ -42,6 +45,7 @@ router.get("/", async (_req: Request, res: Response) => {
     );
 
     span?.setAttribute("todo.count", todos.length);
+    span?.addEvent("todos listed", { "todo.count": todos.length });
     todoViewCounter.add(1);
     logger.info({ count: todos.length }, "Listed todos");
     res.json(todos);
@@ -53,8 +57,10 @@ router.get("/", async (_req: Request, res: Response) => {
 
 router.post("/", async (req: Request, res: Response) => {
   const span = trace.getActiveSpan();
+  logger.info("POST /todos handler start");
   const { title } = req.body as { title?: string };
   if (!title) {
+    logger.warn("Todo creation rejected: title is required");
     res.status(400).json({ error: "title is required" });
     return;
   }
@@ -65,12 +71,14 @@ router.post("/", async (req: Request, res: Response) => {
     const createdAt = new Date().toISOString();
 
     const start = Date.now();
+    logger.debug({ operation: "hset", key, title }, "Redis call");
     await redis.hset(key, { title, checked: "false", createdAt });
     redisOperationDuration.record(Date.now() - start);
 
     span?.setAttribute("todo.id", id);
+    span?.addEvent("todo created", { "todo.id": id, "todo.title": title });
     todoCreateCounter.add(1);
-    logger.info({ id, title }, "Created todo");
+    logger.info({ id, key, title }, "Created todo");
     res.status(201).json({ id, title, checked: "false", createdAt });
   } catch (err) {
     logger.error({ err }, "Failed to create todo");
@@ -81,32 +89,40 @@ router.post("/", async (req: Request, res: Response) => {
 router.patch("/:id", async (req: Request, res: Response) => {
   const span = trace.getActiveSpan();
   const { id } = req.params;
+  logger.info({ id }, "PATCH /todos/:id handler start");
   try {
     const redis = getRedisClient();
     const key = `todo:${id}`;
 
     const start = Date.now();
+    logger.debug({ operation: "hgetall", key }, "Redis call");
     const hash = await redis.hgetall(key);
     redisOperationDuration.record(Date.now() - start);
 
     if (!hash || !hash.title) {
+      logger.warn({ id, key }, "Todo not found for toggle");
       res.status(404).json({ error: "Todo not found" });
       return;
     }
 
     const newChecked = hash.checked === "true" ? "false" : "true";
     const s = Date.now();
+    logger.debug({ operation: "hset", key, checked: newChecked }, "Redis call");
     await redis.hset(key, { checked: newChecked });
     redisOperationDuration.record(Date.now() - s);
 
     span?.setAttribute("todo.id", id);
     span?.setAttribute("todo.checked", newChecked === "true");
+    span?.addEvent(newChecked === "true" ? "todo checked" : "todo unchecked", {
+      "todo.id": id,
+      "todo.title": hash.title,
+    });
     if (newChecked === "true") {
       todoCheckCounter.add(1);
     } else {
       todoUncheckCounter.add(1);
     }
-    logger.info({ id, checked: newChecked }, "Toggled todo");
+    logger.info({ id, title: hash.title, checked: newChecked }, "Toggled todo");
     res.json({ id, ...hash, checked: newChecked });
   } catch (err) {
     logger.error({ err }, "Failed to toggle todo");
@@ -117,22 +133,31 @@ router.patch("/:id", async (req: Request, res: Response) => {
 router.delete("/:id", async (req: Request, res: Response) => {
   const span = trace.getActiveSpan();
   const { id } = req.params;
+  logger.info({ id }, "DELETE /todos/:id handler start");
   try {
     const redis = getRedisClient();
     const key = `todo:${id}`;
 
-    const start = Date.now();
-    const deleted = await redis.del(key);
-    redisOperationDuration.record(Date.now() - start);
+    const fetchStart = Date.now();
+    logger.debug({ operation: "hgetall", key }, "Redis call");
+    const hash = await redis.hgetall(key);
+    redisOperationDuration.record(Date.now() - fetchStart);
 
-    if (deleted === 0) {
+    if (!hash || !hash.title) {
+      logger.warn({ id, key }, "Todo not found for deletion");
       res.status(404).json({ error: "Todo not found" });
       return;
     }
 
+    const start = Date.now();
+    logger.debug({ operation: "del", key }, "Redis call");
+    await redis.del(key);
+    redisOperationDuration.record(Date.now() - start);
+
     span?.setAttribute("todo.id", id);
+    span?.addEvent("todo deleted", { "todo.id": id, "todo.title": hash.title });
     todoDeleteCounter.add(1);
-    logger.info({ id }, "Deleted todo");
+    logger.info({ id, title: hash.title }, "Deleted todo");
     res.status(204).send();
   } catch (err) {
     logger.error({ err }, "Failed to delete todo");
