@@ -31,10 +31,8 @@ export default function TodoList({ initialTodos }: TodoListProps) {
   }
 
   async function handleToggle(id: string) {
-    const res = await fetch("/api/todos", {
+    const res = await fetch(`/api/todos/${id}`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
     });
     if (res.ok) {
       const updated: Todo = await res.json();
@@ -45,10 +43,8 @@ export default function TodoList({ initialTodos }: TodoListProps) {
   }
 
   async function handleDelete(id: string) {
-    const res = await fetch("/api/todos", {
+    const res = await fetch(`/api/todos/${id}`, {
       method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
     });
     if (res.ok || res.status === 204) {
       setTodos((prev) => prev.filter((t) => t.id !== id));
