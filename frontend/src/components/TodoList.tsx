@@ -39,6 +39,8 @@ export default function TodoList({ initialTodos }: TodoListProps) {
     if (res.ok) {
       const updated: Todo = await res.json();
       setTodos((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
+    } else {
+      console.error("Toggle failed:", res.status, await res.text());
     }
   }
 
@@ -50,6 +52,8 @@ export default function TodoList({ initialTodos }: TodoListProps) {
     });
     if (res.ok || res.status === 204) {
       setTodos((prev) => prev.filter((t) => t.id !== id));
+    } else {
+      console.error("Delete failed:", res.status, await res.text());
     }
   }
 
