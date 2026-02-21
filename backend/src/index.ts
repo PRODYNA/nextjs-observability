@@ -19,6 +19,8 @@ const basePath = normalizeBasePath(process.env.BASE_PATH);
 
 const app = express();
 
+app.set("trust proxy", 1); // trust the first proxy (e.g. Traefik)
+
 app.use(cors());
 app.use(express.json());
 
