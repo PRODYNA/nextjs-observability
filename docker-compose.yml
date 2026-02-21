@@ -5,6 +5,7 @@ services:
       - "3000:3000"
     environment:
       BACKEND_URL: http://backend:4000
+      # BACKEND_BASE_PATH: /api   # set this when the backend is mounted at a sub-path (e.g. BASE_PATH=/api)
       OTEL_SERVICE_NAME: todo-frontend
       OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
@@ -22,6 +23,7 @@ services:
       - "4000:4000"
     environment:
       REDIS_URL: redis://redis:6379
+      # BASE_PATH: /api   # mount all backend routes under /api (e.g. /api/todos, /api/health)
       OTEL_SERVICE_NAME: todo-backend
       OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318

@@ -3,6 +3,20 @@ import cors from "cors";
 import todosRouter from "./routes/todos";
 import logger from "./logger";
 
+/**
+ * Normalise BASE_PATH so that:
+ *   undefined / "" / "/"  => ""   (mount at root)
+ *   "/api"  / "/api/"     => "/api"
+ */
+function normalizeBasePath(raw: string | undefined): string {
+  if (!raw) return "";
+  const trimmed = raw.replace(/\/+$/, ""); // strip trailing slashes
+  if (!trimmed || trimmed === "/") return "";
+  return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+}
+
+const basePath = normalizeBasePath(process.env.BASE_PATH);
+
 const app = express();
 
 app.use(cors());
@@ -28,14 +42,14 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use("/todos", todosRouter);
+app.use(`${basePath}/todos`, todosRouter);
 
-app.get("/health", (_req, res) => {
+app.get(`${basePath}/health`, (_req, res) => {
   res.json({ status: "ok" });
 });
 
 const port = parseInt(process.env.PORT ?? "4000", 10);
 
 app.listen(port, () => {
-  logger.info({ port }, "Backend started");
+  logger.info({ port, basePath: basePath || "/" }, "Backend started");
 });

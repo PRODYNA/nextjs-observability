@@ -9,7 +9,10 @@ interface Todo {
 
 async function getTodos(): Promise<Todo[]> {
   const backendUrl = process.env.BACKEND_URL ?? "http://localhost:4000";
-  const res = await fetch(`${backendUrl}/todos`, {
+  const rawBasePath = process.env.BACKEND_BASE_PATH ?? "";
+  const trimmed = rawBasePath.replace(/\/+$/, "");
+  const basePath = !trimmed || trimmed === "/" ? "" : trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  const res = await fetch(`${backendUrl}${basePath}/todos`, {
     cache: "no-store",
   });
   if (!res.ok) return [];
