@@ -16,6 +16,7 @@ services:
       - "--accesslog.otlp=true"
       - "--accesslog.otlp.http=true"
       - "--accesslog.otlp.http.endpoint=http://otel-collector:4318/v1/logs"
+      - "--experimental.otlpLogs=true"
     ports:
       - "80:80"
     volumes:
