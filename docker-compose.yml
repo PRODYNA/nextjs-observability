@@ -1,11 +1,33 @@
 services:
+  traefik:
+    image: traefik:v3.3
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      - "--tracing.serviceName=todo-traefik"
+      - "--tracing.otlp=true"
+      - "--tracing.otlp.http=true"
+      - "--tracing.otlp.http.endpoint=http://otel-collector:4318/v1/traces"
+      - "--metrics.otlp=true"
+      - "--metrics.otlp.http=true"
+      - "--metrics.otlp.http.endpoint=http://otel-collector:4318/v1/metrics"
+      - "--accesslog=true"
+      - "--accesslog.otlp=true"
+      - "--accesslog.otlp.http=true"
+      - "--accesslog.otlp.http.endpoint=http://otel-collector:4318/v1/logs"
+    ports:
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on:
+      - otel-collector
+
   frontend:
     build: ./frontend
-    ports:
-      - "3000:3000"
     environment:
-      BACKEND_URL: http://backend:4000
-      # BACKEND_BASE_PATH: /api   # set this when the backend is mounted at a sub-path (e.g. BASE_PATH=/api)
+      BACKEND_URL: http://traefik
+      BACKEND_BASE_PATH: /api
       OTEL_SERVICE_NAME: todo-frontend
       OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
@@ -13,17 +35,21 @@ services:
       OTEL_METRICS_EXPORTER: otlp
       OTEL_LOGS_EXPORTER: otlp
       NEXT_RUNTIME: nodejs
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.frontend.entrypoints=web"
+      - "traefik.http.routers.frontend.priority=1"
+      - "traefik.http.services.frontend.loadbalancer.server.port=3000"
     depends_on:
       - backend
       - otel-collector
 
   backend:
     build: ./backend
-    ports:
-      - "4000:4000"
     environment:
       REDIS_URL: redis://redis:6379
-      # BASE_PATH: /api   # mount all backend routes under /api (e.g. /api/todos, /api/health)
+      BASE_PATH: /api
       OTEL_SERVICE_NAME: todo-backend
       OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
@@ -31,6 +57,12 @@ services:
       OTEL_METRICS_EXPORTER: otlp
       OTEL_LOGS_EXPORTER: otlp
       LOG_LEVEL: info
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.backend.rule=PathPrefix(`/api`)"
+      - "traefik.http.routers.backend.entrypoints=web"
+      - "traefik.http.routers.backend.priority=10"
+      - "traefik.http.services.backend.loadbalancer.server.port=4000"
     depends_on:
       - redis
       - otel-collector
