@@ -1,22 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { trace } from "@opentelemetry/api";
 
-const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:4000";
-
-/**
- * Normalise BACKEND_BASE_PATH so that:
- *   undefined / "" / "/"  => ""
- *   "/api"  / "/api/"     => "/api"
- */
-function normalizeBasePath(raw: string | undefined): string {
-  if (!raw) return "";
-  const trimmed = raw.replace(/\/+$/, "");
-  if (!trimmed || trimmed === "/") return "";
-  return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+if (!process.env.BACKEND_URL) {
+  throw new Error("BACKEND_URL environment variable is required but not set");
 }
 
-const BASE_PATH = normalizeBasePath(process.env.BACKEND_BASE_PATH);
-const TODOS_URL = `${BACKEND_URL}${BASE_PATH}/todos`;
+const BACKEND_URL = process.env.BACKEND_URL.replace(/\/+$/, "");
+const TODOS_URL = `${BACKEND_URL}/todos`;
 
 const tracer = trace.getTracer("nextjs-frontend");
 
