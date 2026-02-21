@@ -56,6 +56,7 @@ export async function PATCH(req: NextRequest) {
   return tracer.startActiveSpan("frontend.todos.toggle", async (span) => {
     try {
       const { id } = await req.json() as { id: string };
+      span.setAttribute("todo.id", id);
       const res = await fetch(`${getTodosUrl()}/${id}`, {
         method: "PATCH",
       });
