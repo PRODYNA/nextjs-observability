@@ -37,10 +37,15 @@ The frontend, the backend and redis are started using Docker Compose
 By default the backend serves its routes at the root (`/todos`, `/health`).
 You can mount all backend routes under a sub-path by setting environment variables:
 
-| Service  | Variable            | Example   | Effect                              |
-|----------|---------------------|-----------|-------------------------------------|
-| backend  | `BASE_PATH`         | `/api`    | Routes become `/api/todos`, `/api/health` |
-| frontend | `BACKEND_BASE_PATH` | `/api`    | Frontend calls `${BACKEND_URL}/api/todos` |
+| Service  | Variable            | Example              | Effect                              |
+|----------|---------------------|----------------------|-------------------------------------|
+| backend  | `BASE_PATH`         | `/api`               | Routes become `/api/todos`, `/api/health` |
+| frontend | `BACKEND_URL`       | `http://traefik/api` | Required. Frontend calls `${BACKEND_URL}/todos`. Include the base path directly in the URL. |
 
-Both variables default to empty (root), so existing behaviour is unchanged when they are not set.
-Trailing slashes and a bare `/` are treated as root.
+`BACKEND_URL` is a **required** environment variable for the frontend — if it is not set the frontend will crash on startup.
+
+When using a sub-path (e.g. via Traefik), include the path directly in `BACKEND_URL`:
+
+```
+BACKEND_URL=http://traefik/api
+```
