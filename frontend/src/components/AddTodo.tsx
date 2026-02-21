@@ -18,15 +18,17 @@ export default function AddTodo({ onAdd }: AddTodoProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: "flex", gap: 8 }}>
+    <form onSubmit={handleSubmit} className="add-todo-form">
       <input
         type="text"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        placeholder="Add a new todo..."
-        style={{ flex: 1, padding: "6px 10px" }}
+        placeholder="Enter new task..."
+        className="add-todo-input"
       />
-      <button type="submit">Add</button>
+      <button type="submit" className="add-todo-button">
+        + Add
+      </button>
     </form>
   );
 }
