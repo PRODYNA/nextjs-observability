@@ -1,19 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
 import { trace } from "@opentelemetry/api";
 
-if (!process.env.BACKEND_URL) {
-  throw new Error("BACKEND_URL environment variable is required but not set");
+function getBackendUrl(): string {
+  const url = process.env.BACKEND_URL;
+  if (!url) {
+    throw new Error("BACKEND_URL environment variable is required but not set");
+  }
+  return url.replace(/\/+$/, "");
 }
 
-const BACKEND_URL = process.env.BACKEND_URL.replace(/\/+$/, "");
-const TODOS_URL = `${BACKEND_URL}/todos`;
+function getTodosUrl(): string {
+  return `${getBackendUrl()}/todos`;
+}
 
 const tracer = trace.getTracer("nextjs-frontend");
 
 export async function GET() {
   return tracer.startActiveSpan("frontend.todos.list", async (span) => {
     try {
-      const res = await fetch(TODOS_URL);
+      const res = await fetch(getTodosUrl());
       const data = await res.json();
       span.setAttribute("todo.count", Array.isArray(data) ? data.length : 0);
       return NextResponse.json(data, { status: res.status });
@@ -31,7 +36,7 @@ export async function POST(req: NextRequest) {
     try {
       const body = await req.json() as { title?: string };
       span.setAttribute("todo.title", body.title ?? "");
-      const res = await fetch(TODOS_URL, {
+      const res = await fetch(getTodosUrl(), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
@@ -51,7 +56,7 @@ export async function PATCH(req: NextRequest) {
   return tracer.startActiveSpan("frontend.todos.toggle", async (span) => {
     try {
       const { id } = await req.json() as { id: string };
-      const res = await fetch(`${TODOS_URL}/${id}`, {
+      const res = await fetch(`${getTodosUrl()}/${id}`, {
         method: "PATCH",
       });
       const data = await res.json();
@@ -70,7 +75,7 @@ export async function DELETE(req: NextRequest) {
     try {
       const { id } = await req.json() as { id: string };
       span.setAttribute("todo.id", id);
-      const res = await fetch(`${TODOS_URL}/${id}`, {
+      const res = await fetch(`${getTodosUrl()}/${id}`, {
         method: "DELETE",
       });
       if (res.status === 204) {
