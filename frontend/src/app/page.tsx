@@ -1,5 +1,7 @@
 import TodoList from "@/components/TodoList";
 
+export const dynamic = "force-dynamic";
+
 interface Todo {
   id: string;
   title: string;
