@@ -8,14 +8,14 @@ interface Todo {
 }
 
 async function getTodos(): Promise<Todo[]> {
-  const backendUrl = process.env.BACKEND_URL ?? "http://localhost:4000";
-  const rawBasePath = process.env.BACKEND_BASE_PATH ?? "";
-  const trimmed = rawBasePath.replace(/\/+$/, "");
-  const basePath = !trimmed || trimmed === "/" ? "" : trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
-  const res = await fetch(`${backendUrl}${basePath}/todos`, {
+  if (!process.env.BACKEND_URL) {
+    throw new Error("BACKEND_URL environment variable is required but not set");
+  }
+  const backendUrl = process.env.BACKEND_URL.replace(/\/+$/, "");
+  const res = await fetch(`${backendUrl}/todos`, {
     cache: "no-store",
   });
-  if (!res.ok) return [];
+  if (!res.ok) throw new Error(`Failed to fetch todos: ${res.status}`);
   return res.json();
 }
 

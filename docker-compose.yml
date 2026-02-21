@@ -27,8 +27,7 @@ services:
   frontend:
     build: ./frontend
     environment:
-      BACKEND_URL: http://traefik
-      BACKEND_BASE_PATH: /api
+      BACKEND_URL: http://traefik/api
       OTEL_SERVICE_NAME: todo-frontend
       OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
