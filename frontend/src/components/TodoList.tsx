@@ -56,7 +56,13 @@ export default function TodoList({ initialTodos }: TodoListProps) {
   return (
     <div>
       <AddTodo onAdd={handleAdd} />
-      <ul style={{ listStyle: "none", padding: 0, marginTop: 16 }}>
+      <div className="board-header">
+        <span>Status</span>
+        <span>Task</span>
+        <span className="col-date">Created</span>
+        <span>Actions</span>
+      </div>
+      <ul className="todo-list">
         {todos.map((todo) => (
           <TodoItem
             key={todo.id}

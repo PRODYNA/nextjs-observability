@@ -13,31 +13,38 @@ interface TodoItemProps {
   onDelete: (id: string) => void;
 }
 
+function formatDate(dateStr: string): string {
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return dateStr;
+  return d.toLocaleDateString(undefined, {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 export default function TodoItem({ todo, onToggle, onDelete }: TodoItemProps) {
+  const isDone = todo.checked === "true";
   return (
-    <li
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 8,
-        padding: "8px 0",
-        borderBottom: "1px solid #eee",
-      }}
-    >
-      <input
-        type="checkbox"
-        checked={todo.checked === "true"}
-        onChange={() => onToggle(todo.id)}
-      />
-      <span
-        style={{
-          flex: 1,
-          textDecoration: todo.checked === "true" ? "line-through" : "none",
-        }}
+    <li className="todo-item">
+      <button
+        className={`status-badge ${isDone ? "status-badge--done" : "status-badge--pending"}`}
+        onClick={() => onToggle(todo.id)}
+        aria-label={isDone ? "Mark as pending" : "Mark as done"}
       >
+        {isDone ? "✓ DONE" : "● PENDING"}
+      </button>
+      <span className={`todo-title ${isDone ? "todo-title--done" : ""}`}>
         {todo.title}
       </span>
-      <button onClick={() => onDelete(todo.id)}>Delete</button>
+      <span className="todo-date">{formatDate(todo.createdAt)}</span>
+      <button
+        className="delete-button"
+        onClick={() => onDelete(todo.id)}
+        aria-label="Delete todo"
+      >
+        ✕ DEL
+      </button>
     </li>
   );
 }
