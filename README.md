@@ -2,6 +2,9 @@
 
 A full-stack TODO application demonstrating end-to-end observability with OpenTelemetry. The stack includes a Next.js frontend, an Express backend, Redis for persistence, and a complete telemetry pipeline.
 
+<img width="831" height="985" alt="image" src="https://github.com/user-attachments/assets/3df5af84-cc5e-4d60-8133-f2e5d83a15cd" />
+
+
 ## Business Logic
 
 The application offers a simple TODO manager where users can:
