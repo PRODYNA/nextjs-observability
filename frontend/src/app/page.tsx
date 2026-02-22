@@ -1,4 +1,5 @@
 import TodoList from "@/components/TodoList";
+import DashboardHeader from "@/components/DashboardHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -29,28 +30,7 @@ export default async function Home() {
 
   return (
     <main className="page-container">
-      <header className="dashboard-header">
-        <h1 className="dashboard-title">
-          <span className="plane-icon">✈️</span>
-          Todo Dashboard
-        </h1>
-        <div className="dashboard-divider" />
-        <p className="dashboard-subtitle">Flight Operations Control</p>
-      </header>
-
-      <div className="status-bar">
-        <span className="status-bar-item">
-          Total <span className="status-bar-value">{total}</span>
-        </span>
-        <span className="status-bar-dot">·</span>
-        <span className="status-bar-item">
-          Done <span className="status-bar-value">{done}</span>
-        </span>
-        <span className="status-bar-dot">·</span>
-        <span className="status-bar-item">
-          Pending <span className="status-bar-value">{pending}</span>
-        </span>
-      </div>
+      <DashboardHeader total={total} done={done} pending={pending} />
 
       <div className="board-panel">
         <TodoList initialTodos={todos} />

@@ -1,11 +1,15 @@
-/* Airport Dashboard Theme */
+/* Base Styles */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-:root {
+/* ========================================
+   AIRPORT DASHBOARD THEME (Default)
+   ======================================== */
+:root,
+[data-theme="airport"] {
   --bg-primary: #0a0e1a;
   --bg-panel: #151b2e;
   --bg-row: #1a1f35;
@@ -18,6 +22,108 @@
   --text-secondary: #94a3b8;
   --border: #1e293b;
   --border-accent: #2d3f5e;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --body-bg-image: 
+    radial-gradient(ellipse at 20% 20%, rgba(0, 212, 255, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(34, 197, 94, 0.03) 0%, transparent 50%);
+  --panel-shadow: 
+    0 0 0 1px rgba(0, 212, 255, 0.05),
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(0, 212, 255, 0.1) inset;
+  --title-glow: 0 0 20px rgba(0, 212, 255, 0.4), 0 0 40px rgba(0, 212, 255, 0.2);
+  --border-radius: 6px;
+  --panel-radius: 12px;
+  --input-bg: var(--bg-row);
+}
+
+/* ========================================
+   WINDOWS 95 THEME
+   ======================================== */
+[data-theme="windows95"] {
+  --bg-primary: #008080;
+  --bg-panel: #c0c0c0;
+  --bg-row: #ffffff;
+  --bg-row-alt: #dfdfdf;
+  --accent: #000080;
+  --success: #008000;
+  --warning: #808000;
+  --danger: #800000;
+  --text-primary: #000000;
+  --text-secondary: #404040;
+  --border: #808080;
+  --border-accent: #000000;
+  --font-family: "MS Sans Serif", "Segoe UI", Tahoma, sans-serif;
+  --body-bg-image: none;
+  --panel-shadow: 
+    inset -1px -1px 0 #000000,
+    inset 1px 1px 0 #ffffff,
+    inset -2px -2px 0 #808080,
+    inset 2px 2px 0 #dfdfdf;
+  --title-glow: none;
+  --border-radius: 0;
+  --panel-radius: 0;
+  --input-bg: #ffffff;
+}
+
+/* ========================================
+   CHALKBOARD THEME
+   ======================================== */
+[data-theme="chalkboard"] {
+  --bg-primary: #2d4a3e;
+  --bg-panel: #1a3028;
+  --bg-row: #234035;
+  --bg-row-alt: #1e3830;
+  --accent: #f5f5dc;
+  --success: #90ee90;
+  --warning: #ffd700;
+  --danger: #ff6b6b;
+  --text-primary: #f5f5dc;
+  --text-secondary: #b8c4b8;
+  --border: #3d5a4e;
+  --border-accent: #4a6a5e;
+  --font-family: "Chalkduster", "Comic Sans MS", "Marker Felt", cursive;
+  --body-bg-image: 
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  --panel-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(0, 0, 0, 0.2);
+  --title-glow: 0 0 10px rgba(245, 245, 220, 0.3);
+  --border-radius: 4px;
+  --panel-radius: 8px;
+  --input-bg: #1a3028;
+}
+
+/* ========================================
+   OLD SCHOOL NOTEBOOK THEME
+   ======================================== */
+[data-theme="notebook"] {
+  --bg-primary: #f5f0e6;
+  --bg-panel: #fff8e7;
+  --bg-row: #fffdf5;
+  --bg-row-alt: #faf5eb;
+  --accent: #1a4a8a;
+  --success: #2e7d32;
+  --warning: #f57c00;
+  --danger: #c62828;
+  --text-primary: #1a1a1a;
+  --text-secondary: #555555;
+  --border: #d4c4a8;
+  --border-accent: #8b7355;
+  --font-family: "Patrick Hand", "Caveat", "Comic Sans MS", cursive;
+  --body-bg-image: 
+    repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      #add8e6 28px
+    );
+  --panel-shadow: 
+    2px 2px 5px rgba(0, 0, 0, 0.1),
+    -1px -1px 3px rgba(255, 255, 255, 0.5);
+  --title-glow: none;
+  --border-radius: 2px;
+  --panel-radius: 4px;
+  --input-bg: #fffef8;
+  --margin-line: #ff9999;
 }
 
 html, body {
@@ -26,11 +132,9 @@ html, body {
 
 body {
   background-color: var(--bg-primary);
-  background-image:
-    radial-gradient(ellipse at 20% 20%, rgba(0, 212, 255, 0.04) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 80%, rgba(34, 197, 94, 0.03) 0%, transparent 50%);
+  background-image: var(--body-bg-image);
   color: var(--text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-family);
   min-height: 100vh;
   line-height: 1.5;
 }
@@ -54,7 +158,7 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  text-shadow: 0 0 20px rgba(0, 212, 255, 0.4), 0 0 40px rgba(0, 212, 255, 0.2);
+  text-shadow: var(--title-glow);
   animation: glow-pulse 3s ease-in-out infinite;
 }
 
@@ -115,11 +219,8 @@ body {
 .board-panel {
   background: var(--bg-panel);
   border: 1px solid var(--border-accent);
-  border-radius: 12px;
-  box-shadow:
-    0 0 0 1px rgba(0, 212, 255, 0.05),
-    0 4px 24px rgba(0, 0, 0, 0.4),
-    0 1px 0 rgba(0, 212, 255, 0.1) inset;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
   overflow: hidden;
 }
 
@@ -135,11 +236,12 @@ body {
 .add-todo-input {
   flex: 1;
   padding: 10px 14px;
-  background: var(--bg-row);
+  background: var(--input-bg);
   border: 1px solid var(--border-accent);
-  border-radius: 6px;
+  border-radius: var(--border-radius);
   color: var(--text-primary);
   font-size: 0.95rem;
+  font-family: var(--font-family);
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -158,8 +260,9 @@ body {
   background: var(--accent);
   color: var(--bg-primary);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--border-radius);
   font-size: 0.9rem;
+  font-family: var(--font-family);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -361,4 +464,247 @@ body {
   .add-todo-form {
     padding: 14px;
   }
+}
+
+/* ========================================
+   THEME SELECTOR
+   ======================================== */
+.theme-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.theme-selector-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.theme-selector-dropdown {
+  padding: 6px 12px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--border-radius);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.theme-selector-dropdown:focus {
+  border-color: var(--accent);
+}
+
+/* ========================================
+   WINDOWS 95 THEME SPECIFIC STYLES
+   ======================================== */
+[data-theme="windows95"] .dashboard-title {
+  animation: none;
+  text-shadow: none;
+}
+
+[data-theme="windows95"] .dashboard-title .plane-icon {
+  animation: none;
+}
+
+[data-theme="windows95"] .board-panel {
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+}
+
+[data-theme="windows95"] .status-bar {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+[data-theme="windows95"] .add-todo-form {
+  background: #c0c0c0;
+}
+
+[data-theme="windows95"] .add-todo-input {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+[data-theme="windows95"] .add-todo-button {
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  background: #c0c0c0;
+  color: #000000;
+}
+
+[data-theme="windows95"] .add-todo-button:hover {
+  background: #d4d4d4;
+  box-shadow: none;
+}
+
+[data-theme="windows95"] .add-todo-button:active {
+  border-color: #000000 #ffffff #ffffff #000000;
+  transform: none;
+}
+
+[data-theme="windows95"] .status-badge {
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+}
+
+[data-theme="windows95"] .status-badge--done {
+  background: #c0c0c0;
+  color: #008000;
+}
+
+[data-theme="windows95"] .status-badge--pending {
+  background: #c0c0c0;
+  color: #808000;
+}
+
+[data-theme="windows95"] .delete-button {
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  background: #c0c0c0;
+  color: #800000;
+}
+
+[data-theme="windows95"] .delete-button:hover {
+  background: #d4d4d4;
+  box-shadow: none;
+}
+
+[data-theme="windows95"] .theme-selector {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+[data-theme="windows95"] .theme-selector-dropdown {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+[data-theme="windows95"] .todo-item:hover {
+  background: #dfdfdf;
+}
+
+/* ========================================
+   CHALKBOARD THEME SPECIFIC STYLES
+   ======================================== */
+[data-theme="chalkboard"] .dashboard-title {
+  animation: chalk-wobble 4s ease-in-out infinite;
+  font-style: italic;
+}
+
+[data-theme="chalkboard"] .dashboard-title .plane-icon {
+  animation: none;
+}
+
+[data-theme="chalkboard"] .todo-title {
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="chalkboard"] .status-badge--done {
+  background: rgba(144, 238, 144, 0.2);
+  border-color: rgba(144, 238, 144, 0.4);
+}
+
+[data-theme="chalkboard"] .status-badge--pending {
+  background: rgba(255, 215, 0, 0.2);
+  border-color: rgba(255, 215, 0, 0.4);
+}
+
+[data-theme="chalkboard"] .delete-button {
+  background: rgba(255, 107, 107, 0.2);
+  border-color: rgba(255, 107, 107, 0.4);
+}
+
+[data-theme="chalkboard"] .add-todo-button:hover {
+  background: #fffff0;
+  box-shadow: 0 0 10px rgba(245, 245, 220, 0.5);
+}
+
+[data-theme="chalkboard"] .todo-item:hover {
+  background: rgba(245, 245, 220, 0.08);
+}
+
+@keyframes chalk-wobble {
+  0%, 100% { transform: rotate(-0.5deg); }
+  50% { transform: rotate(0.5deg); }
+}
+
+/* ========================================
+   NOTEBOOK THEME SPECIFIC STYLES
+   ======================================== */
+[data-theme="notebook"] .dashboard-title {
+  animation: none;
+  text-shadow: none;
+  color: var(--accent);
+  font-style: italic;
+}
+
+[data-theme="notebook"] .dashboard-title .plane-icon {
+  animation: none;
+}
+
+[data-theme="notebook"] .board-panel {
+  position: relative;
+  border-left: 4px solid var(--margin-line);
+  padding-left: 20px;
+}
+
+[data-theme="notebook"] .board-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50px;
+  width: 1px;
+  height: 100%;
+  background: var(--margin-line);
+  opacity: 0.5;
+}
+
+[data-theme="notebook"] .todo-item {
+  border-bottom: 1px dashed var(--border);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    #add8e6 28px
+  );
+}
+
+[data-theme="notebook"] .todo-item:nth-child(odd),
+[data-theme="notebook"] .todo-item:nth-child(even) {
+  background-color: var(--bg-row);
+}
+
+[data-theme="notebook"] .status-badge--done {
+  background: rgba(46, 125, 50, 0.15);
+  color: var(--success);
+  border-color: rgba(46, 125, 50, 0.3);
+}
+
+[data-theme="notebook"] .status-badge--pending {
+  background: rgba(245, 124, 0, 0.15);
+  color: var(--warning);
+  border-color: rgba(245, 124, 0, 0.3);
+}
+
+[data-theme="notebook"] .delete-button {
+  background: rgba(198, 40, 40, 0.1);
+  border-color: rgba(198, 40, 40, 0.25);
+}
+
+[data-theme="notebook"] .add-todo-button:hover {
+  background: #2563eb;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="notebook"] .todo-item:hover {
+  background: rgba(26, 74, 138, 0.05);
 }
