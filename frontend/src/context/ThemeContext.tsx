@@ -37,13 +37,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [theme, mounted]);
 
-  // Set initial theme attribute on mount
-  useEffect(() => {
-    if (mounted) {
-      document.documentElement.setAttribute("data-theme", theme);
-    }
-  }, [mounted, theme]);
-
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>
       {children}
