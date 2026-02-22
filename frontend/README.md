@@ -29,7 +29,7 @@ The frontend is built with Next.js and React (TypeScript). It uses a hybrid rend
 | `src/components/TodoList.tsx` | Client component – manages todo state and user interactions |
 | `src/components/TodoItem.tsx` | Client component – renders a single todo row |
 | `src/components/AddTodo.tsx` | Client component – form for creating new todos |
-| `src/instrumentation.ts` | OpenTelemetry SDK setup (Next.js instrumentation hook) |
+| `src/instrumentation.ts` | OpenTelemetry SDK initialization (Next.js instrumentation hook) |
 | `next.config.ts` | Next.js configuration (`output: "standalone"`) |
 
 ## Connection to the Backend
@@ -93,7 +93,7 @@ flowchart TD
     APIRoute -->|Custom Spans| Hook
 ```
 
-OpenTelemetry is integrated using Next.js's `instrumentation.ts` hook. The `register()` function is called automatically by Next.js at startup. It only initialises the SDK when `NEXT_RUNTIME` equals `nodejs` (skipped in Edge runtime and during build).
+OpenTelemetry is integrated using Next.js's `instrumentation.ts` hook. The `register()` function is called automatically by Next.js at startup. It only initializes the SDK when `NEXT_RUNTIME` equals `nodejs` (skipped in Edge runtime and during build).
 
 ### Traces
 

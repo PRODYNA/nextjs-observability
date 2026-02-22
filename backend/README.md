@@ -22,7 +22,7 @@ The backend is a Node.js application built with Express and TypeScript. It expos
 | `src/index.ts` | Express app setup, middleware, route mounting |
 | `src/routes/todos.ts` | CRUD route handlers for `/todos` |
 | `src/services/redis.ts` | Singleton Redis client (ioredis) |
-| `src/instrumentation.ts` | OpenTelemetry SDK initialisation |
+| `src/instrumentation.ts` | OpenTelemetry SDK initialization |
 | `src/metrics.ts` | Custom OpenTelemetry metric definitions |
 | `src/logger.ts` | Pino logger with automatic trace/span ID injection |
 
