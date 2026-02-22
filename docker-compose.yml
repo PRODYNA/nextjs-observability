@@ -69,8 +69,11 @@ services:
 
   redis:
     image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
     ports:
       - "6379:6379"
+    volumes:
+      - redis-data:/data
 
   otel-collector:
     image: otel/opentelemetry-collector-contrib:0.143.0
@@ -79,3 +82,6 @@ services:
       - "4318:4318"
     volumes:
       - ./otel/otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml:ro
+
+volumes:
+  redis-data:
