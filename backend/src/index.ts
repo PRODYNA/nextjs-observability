@@ -18,6 +18,7 @@ function normalizeBasePath(raw: string | undefined): string {
 const basePath = normalizeBasePath(process.env.BASE_PATH);
 
 const app = express();
+app.set("trust proxy", 1);
 
 app.set("trust proxy", 1); // trust the first proxy (e.g. Traefik)
 
